@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oyijonim, tug'ilgan kuningiz bilan!</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #ffe3ec, #ffc2d1, #e8c6ff);
+    color: #7a1f4b;
+  }
+  h1 { font-size: clamp(32px, 6vw, 68px); animation: urish 2s ease-in-out infinite; }
+  p { font-size: clamp(17px, 2.3vw, 23px); max-width: 620px; line-height: 1.6; margin-top: 18px; }
+  .tort { font-size: 110px; margin-top: 20px; }
+  .shamlar { font-size: 36px; height: 45px; margin-bottom: -35px; }
+  button {
+    margin-top: 15px;
+    padding: 14px 30px;
+    font-size: 18px;
+    border: 0;
+    border-radius: 30px;
+    background: #d6336c;
+    color: #fff;
+    cursor: pointer;
+  }
+  .uchuvchi {
+    position: fixed;
+    bottom: -60px;
+    pointer-events: none;
+    animation: uchish linear forwards;
+  }
+  @keyframes uchish { to { transform: translateY(-120vh) rotate(30deg); } }
+  @keyframes urish { 50% { transform: scale(1.05); } }
+</style>
+</head>
+<body>
+  <h1>Tug'ilgan kuningiz bilan,<br>Oyijonim! 💐</h1>
+  <p>Siz uyimizning nuri, qalbimizning quvonchisiz. Mehringiz va duolaringiz uchun rahmat.
+     Sizga mustahkam sog'lik, uzoq umr va cheksiz baxt tilayman. Sizni juda yaxshi ko'raman! ❤️</p>
+
+  <div class="tort">
+    <div class="shamlar" id="shamlar">🕯️🕯️🕯️</div>
+    🎂
+  </div>
+  <button id="tugma">Shamlarni puflang 🌬️</button>
+
+<script>
+  const belgilar = ["❤️", "💖", "🌸", "🌷", "🎈"];
+
+  function uchirish() {
+    const el = document.createElement("span");
+    el.className = "uchuvchi";
+    el.textContent = belgilar[Math.floor(Math.random() * belgilar.length)];
+    el.style.left = Math.random() * 95 + "vw";
+    el.style.fontSize = Math.random() * 25 + 20 + "px";
+    el.style.animationDuration = Math.random() * 4 + 5 + "s";
+    document.body.appendChild(el);
+    el.addEventListener("animationend", () => el.remove());
+  }
+  setInterval(uchirish, 350);
+
+  const shamlar = document.getElementById("shamlar");
+  const tugma = document.getElementById("tugma");
+  let ochgan = false;
+
+  tugma.addEventListener("click", () => {
+    ochgan = !ochgan;
+    if (ochgan) {
+      shamlar.textContent = "✨🎉✨";
+      tugma.textContent = "Orzularingiz ushalsin! Yana yoqish 🕯️";
+      for (let i = 0; i < 40; i++) setTimeout(uchirish, i * 50);
+    } else {
+      shamlar.textContent = "🕯️🕯️🕯️";
+      tugma.textContent = "Shamlarni puflang 🌬️";
+    }
+  });
+</script>
+</body>
+</html>
